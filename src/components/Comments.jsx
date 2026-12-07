@@ -1,0 +1,301 @@
+import { useEffect, useRef, useState } from 'react';
+import { ImagePlus, Loader2, MessageSquare, Send, User, X } from 'lucide-react';
+import { addComment, isRemote, listComments, MESSAGE_MAX, NAME_MAX, safeAvatarUrl } from '../lib/comments';
+
+const MAX_FILE = 5 * 1024 * 1024; // 5 MB
+const COOLDOWN_MS = 30_000; // jeda antar komentar dari browser yang sama
+const COOLDOWN_KEY = 'comment-last-post';
+const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+const field =
+  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-blue-400/60 focus:outline-none focus:ring-2 focus:ring-blue-500/30';
+
+function timeAgo(iso) {
+  const seconds = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (seconds < 60) return 'baru saja';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} menit lalu`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} jam lalu`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days} hari lalu`;
+  return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function Avatar({ url, name }) {
+  const src = safeAvatarUrl(url);
+  return src ? (
+    <img src={src} alt={`Foto ${name}`} loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+  ) : (
+    <span
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-slate-300"
+      aria-hidden="true"
+    >
+      <User size={16} />
+    </span>
+  );
+}
+
+export default function Comments() {
+  const [items, setItems] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
+
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [photo, setPhoto] = useState(null);
+  const [preview, setPreview] = useState('');
+  const [trap, setTrap] = useState(''); // kolom jebakan untuk bot (disembunyikan)
+  const [posting, setPosting] = useState(false);
+  const [feedback, setFeedback] = useState(null); // { type: 'ok' | 'error', text }
+  const fileRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    listComments()
+      .then(({ items: list, total: count }) => {
+        if (cancelled) return;
+        setItems(list);
+        setTotal(count);
+        setStatus('ready');
+      })
+      .catch(() => {
+        if (!cancelled) setStatus('error');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!photo) {
+      setPreview('');
+      return undefined;
+    }
+    const url = URL.createObjectURL(photo);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
+
+  const clearPhoto = () => {
+    setPhoto(null);
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const onPickFile = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!FILE_TYPES.includes(file.type)) {
+      setFeedback({ type: 'error', text: 'Foto harus berformat JPG, PNG, atau WebP.' });
+      clearPhoto();
+      return;
+    }
+    if (file.size > MAX_FILE) {
+      setFeedback({ type: 'error', text: 'Ukuran foto maksimal 5 MB.' });
+      clearPhoto();
+      return;
+    }
+    setFeedback(null);
+    setPhoto(file);
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (posting) return;
+
+    // Bot biasanya mengisi semua kolom, termasuk yang tersembunyi.
+    if (trap) {
+      setFeedback({ type: 'ok', text: 'Komentar terkirim. Terima kasih!' });
+      return;
+    }
+
+    let last = 0;
+    try {
+      last = Number(localStorage.getItem(COOLDOWN_KEY)) || 0;
+    } catch {
+      /* abaikan */
+    }
+    const wait = COOLDOWN_MS - (Date.now() - last);
+    if (wait > 0) {
+      setFeedback({ type: 'error', text: `Tunggu ${Math.ceil(wait / 1000)} detik sebelum mengirim komentar lagi.` });
+      return;
+    }
+
+    setPosting(true);
+    setFeedback(null);
+    try {
+      const created = await addComment({ name, message, photo });
+      setItems((list) => [created, ...list]);
+      setTotal((n) => n + 1);
+      setName('');
+      setMessage('');
+      clearPhoto();
+      try {
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+      } catch {
+        /* abaikan */
+      }
+      setFeedback({ type: 'ok', text: 'Komentar terkirim. Terima kasih!' });
+    } catch (err) {
+      setFeedback({ type: 'error', text: err.message || 'Gagal mengirim komentar. Coba lagi.' });
+    } finally {
+      setPosting(false);
+    }
+  };
+
+  return (
+    <div className="rounded-3xl border border-white/10 bg-[#0b1020]/70 p-6 backdrop-blur-sm md:p-8">
+      <div className="mb-6 flex items-center gap-3 border-b border-white/10 pb-5">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300">
+          <MessageSquare size={18} />
+        </span>
+        <h3 className="text-xl font-bold text-white">
+          Komentar <span className="font-semibold text-slate-400">({total})</span>
+        </h3>
+      </div>
+
+      <form onSubmit={onSubmit} className="space-y-5">
+        <div>
+          <label htmlFor="comment-name" className="mb-2 block text-sm font-semibold text-white">
+            Nama
+          </label>
+          <input
+            id="comment-name"
+            type="text"
+            required
+            maxLength={NAME_MAX}
+            autoComplete="nickname"
+            placeholder="Masukkan nama kamu"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={field}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="comment-message" className="mb-2 block text-sm font-semibold text-white">
+            Komentar
+          </label>
+          <textarea
+            id="comment-message"
+            required
+            rows={4}
+            maxLength={MESSAGE_MAX}
+            placeholder="Tulis komentar kamu di sini..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className={`${field} resize-y`}
+          />
+          <p className="mt-1 text-right text-xs text-slate-500">
+            {message.length}/{MESSAGE_MAX}
+          </p>
+        </div>
+
+        <div>
+          <span className="mb-2 block text-sm font-semibold text-white">Foto Profil (opsional)</span>
+          <input
+            ref={fileRef}
+            id="comment-photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={onPickFile}
+            className="sr-only"
+          />
+          {photo ? (
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+              <img src={preview} alt="Pratinjau foto profil" className="h-10 w-10 rounded-full object-cover" />
+              <span className="min-w-0 flex-1 truncate text-sm text-slate-300">{photo.name}</span>
+              <button
+                type="button"
+                onClick={clearPhoto}
+                aria-label="Hapus foto"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          ) : (
+            <label
+              htmlFor="comment-photo"
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-3 text-sm font-semibold text-slate-200 transition-colors focus-within:border-blue-400/60 hover:border-blue-400/50 hover:bg-white/[0.05]"
+            >
+              <ImagePlus size={16} /> Pilih Foto Profil
+            </label>
+          )}
+          <p className="mt-2 text-center text-xs text-slate-500">Ukuran file maksimal 5 MB</p>
+        </div>
+
+        {/* Kolom jebakan bot: tidak terlihat oleh manusia */}
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <label htmlFor="comment-website">Website</label>
+          <input
+            id="comment-website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={posting}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white shadow-[0_0_30px_-8px_rgba(37,99,235,0.8)] transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {posting ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} />}
+          {posting ? 'Mengirim...' : 'Kirim Komentar'}
+        </button>
+
+        <p
+          role="status"
+          className={`min-h-4 text-sm ${feedback?.type === 'error' ? 'text-red-400' : 'text-green-400'}`}
+        >
+          {feedback?.text}
+        </p>
+      </form>
+
+      {!isRemote && (
+        <p className="mb-4 rounded-lg border border-yellow-500/20 bg-yellow-500/5 px-3 py-2 text-xs leading-relaxed text-yellow-200/80">
+          Mode demo: komentar baru hanya tersimpan di browser ini. Sambungkan Supabase agar komentar tampil untuk semua
+          pengunjung.
+        </p>
+      )}
+
+      <div
+        role="region"
+        aria-label="Daftar komentar"
+        tabIndex={0}
+        className="max-h-[380px] overflow-y-auto pr-2 focus-visible:outline-2 focus-visible:outline-blue-400"
+      >
+        {status === 'loading' && <p className="py-8 text-center text-sm text-slate-500">Memuat komentar...</p>}
+        {status === 'error' && (
+          <p className="py-8 text-center text-sm text-red-400">Komentar belum bisa dimuat. Coba muat ulang halaman.</p>
+        )}
+        {status === 'ready' && items.length === 0 && (
+          <p className="py-8 text-center text-sm text-slate-500">Belum ada komentar. Jadilah yang pertama!</p>
+        )}
+        {status === 'ready' && items.length > 0 && (
+          <ul className="divide-y divide-white/10">
+            {items.map((c) => (
+              <li key={c.id} className="flex gap-3 py-4 first:pt-0">
+                <Avatar url={c.avatar_url} name={c.name} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate text-sm font-bold text-white">{c.name}</span>
+                    <time dateTime={c.created_at} className="shrink-0 text-xs text-slate-500">
+                      {timeAgo(c.created_at)}
+                    </time>
+                  </div>
+                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-300">
+                    {c.message}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
