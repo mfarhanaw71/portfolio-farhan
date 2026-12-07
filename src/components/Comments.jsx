@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, Loader2, MessageSquare, Send, User, X } from 'lucide-react';
-import { addComment, isRemote, listComments, MESSAGE_MAX, NAME_MAX, safeAvatarUrl } from '../lib/comments';
+import { supabase } from '../lib/supabaseClient'; // Pastikan path ini benar
 
 const MAX_FILE = 5 * 1024 * 1024; // 5 MB
 const COOLDOWN_MS = 30_000; // jeda antar komentar dari browser yang sama
 const COOLDOWN_KEY = 'comment-last-post';
 const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const NAME_MAX = 50;
+const MESSAGE_MAX = 500;
 
 const field =
   'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-blue-400/60 focus:outline-none focus:ring-2 focus:ring-blue-500/30';
@@ -23,7 +25,9 @@ function timeAgo(iso) {
 }
 
 function Avatar({ url, name }) {
-  const src = safeAvatarUrl(url);
+  // Validasi url sederhana
+  const src = url && url.startsWith('http') ? url : null;
+  
   return src ? (
     <img src={src} alt={`Foto ${name}`} loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
   ) : (
@@ -50,21 +54,25 @@ export default function Comments() {
   const [feedback, setFeedback] = useState(null); // { type: 'ok' | 'error', text }
   const fileRef = useRef(null);
 
+  // FETCH DATA DARI SUPABASE
   useEffect(() => {
-    let cancelled = false;
-    listComments()
-      .then(({ items: list, total: count }) => {
-        if (cancelled) return;
-        setItems(list);
-        setTotal(count);
+    const fetchComments = async () => {
+      const { data, error, count } = await supabase
+        .from('comments')
+        .select('*', { count: 'exact' })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error("Error fetching:", error);
+        setStatus('error');
+      } else {
+        setItems(data || []);
+        setTotal(count || 0);
         setStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error');
-      });
-    return () => {
-      cancelled = true;
+      }
     };
+
+    fetchComments();
   }, []);
 
   useEffect(() => {
@@ -109,12 +117,11 @@ export default function Comments() {
       return;
     }
 
+    // Cek Cooldown
     let last = 0;
     try {
       last = Number(localStorage.getItem(COOLDOWN_KEY)) || 0;
-    } catch {
-      /* abaikan */
-    }
+    } catch { /* abaikan */ }
     const wait = COOLDOWN_MS - (Date.now() - last);
     if (wait > 0) {
       setFeedback({ type: 'error', text: `Tunggu ${Math.ceil(wait / 1000)} detik sebelum mengirim komentar lagi.` });
@@ -123,20 +130,57 @@ export default function Comments() {
 
     setPosting(true);
     setFeedback(null);
+
     try {
-      const created = await addComment({ name, message, photo });
-      setItems((list) => [created, ...list]);
+      let imageUrl = null;
+
+      // 1. UPLOAD FOTO KE SUPABASE STORAGE (Jika ada)
+      if (photo) {
+        const fileExt = photo.name.split('.').pop();
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
+        
+        const { error: uploadError } = await supabase.storage
+          .from('avatars') // Pastikan nama bucket ini sesuai dengan yang kamu buat di Supabase
+          .upload(fileName, photo);
+
+        if (uploadError) throw new Error('Gagal mengunggah foto profil.');
+
+        // Ambil URL publik dari foto yang diupload
+        const { data: { publicUrl } } = supabase.storage
+          .from('avatars')
+          .getPublicUrl(fileName);
+          
+        imageUrl = publicUrl;
+      }
+
+      // 2. INSERT KOMENTAR KE TABEL DATABASE
+      const { data: newComment, error: insertError } = await supabase
+        .from('comments')
+        .insert([{ 
+          name: name, 
+          message: message, 
+          image_url: imageUrl 
+        }])
+        .select()
+        .single();
+
+      if (insertError) throw new Error('Gagal mengirim komentar.');
+
+      // 3. UPDATE UI JIKA BERHASIL
+      setItems((list) => [newComment, ...list]);
       setTotal((n) => n + 1);
       setName('');
       setMessage('');
       clearPhoto();
+      
       try {
         localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
-      } catch {
-        /* abaikan */
-      }
+      } catch { /* abaikan */ }
+      
       setFeedback({ type: 'ok', text: 'Komentar terkirim. Terima kasih!' });
+
     } catch (err) {
+      console.error(err);
       setFeedback({ type: 'error', text: err.message || 'Gagal mengirim komentar. Coba lagi.' });
     } finally {
       setPosting(false);
@@ -255,18 +299,11 @@ export default function Comments() {
         </p>
       </form>
 
-      {!isRemote && (
-        <p className="mb-4 rounded-lg border border-yellow-500/20 bg-yellow-500/5 px-3 py-2 text-xs leading-relaxed text-yellow-200/80">
-          Mode demo: komentar baru hanya tersimpan di browser ini. Sambungkan Supabase agar komentar tampil untuk semua
-          pengunjung.
-        </p>
-      )}
-
       <div
         role="region"
         aria-label="Daftar komentar"
         tabIndex={0}
-        className="max-h-[380px] overflow-y-auto pr-2 focus-visible:outline-2 focus-visible:outline-blue-400"
+        className="max-h-[380px] overflow-y-auto pr-2 focus-visible:outline-2 focus-visible:outline-blue-400 mt-6"
       >
         {status === 'loading' && <p className="py-8 text-center text-sm text-slate-500">Memuat komentar...</p>}
         {status === 'error' && (
@@ -279,7 +316,8 @@ export default function Comments() {
           <ul className="divide-y divide-white/10">
             {items.map((c) => (
               <li key={c.id} className="flex gap-3 py-4 first:pt-0">
-                <Avatar url={c.avatar_url} name={c.name} />
+                {/* Menggunakan c.image_url dari database */}
+                <Avatar url={c.image_url} name={c.name} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="truncate text-sm font-bold text-white">{c.name}</span>
