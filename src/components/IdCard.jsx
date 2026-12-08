@@ -3,7 +3,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { createLanyard } from '../lib/lanyardPhysics';
 
 // Isi QR. Ganti ke link yang mau dibuka saat discan (misal Linktree / Instagram).
-const QR_URL = 'https://www.instagram.com/farharnn_?avpt=a3Jidjd5N2Jsb3l3';
+const QR_URL = 'https://portfolio-farhan-phi4qvaqq-mfarhanaw71-6207.vercel.app/';
 
 // Ukuran desain kartu (di layar kecil di-scale turun).
 const DESIGN_W = 300;

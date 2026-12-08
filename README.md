@@ -1,5 +1,17 @@
 # React + Vite
 
+## Supabase deployment configuration
+
+To enable comments on Vercel, add these environment variables in the project's
+Vercel settings and redeploy:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY` or `VITE_SUPABASE_ANON_KEY`
+
+Use the Supabase project's publishable/anon key, not its service-role key. If
+these variables are missing, the portfolio still loads, but comments are
+unavailable.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

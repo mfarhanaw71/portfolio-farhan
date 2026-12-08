@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, Loader2, MessageSquare, Send, User, X } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient'; // Pastikan path ini benar
+import { supabase } from '../lib/supabaseClient';
 
 const MAX_FILE = 5 * 1024 * 1024; // 5 MB
 const COOLDOWN_MS = 30_000; // jeda antar komentar dari browser yang sama
@@ -43,7 +43,7 @@ function Avatar({ url, name }) {
 export default function Comments() {
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
-  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [status, setStatus] = useState(supabase ? 'loading' : 'error'); // loading | ready | error
 
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -56,6 +56,8 @@ export default function Comments() {
 
   // FETCH DATA DARI SUPABASE
   useEffect(() => {
+    if (!supabase) return;
+
     const fetchComments = async () => {
       const { data, error, count } = await supabase
         .from('comments')
@@ -110,6 +112,10 @@ export default function Comments() {
   const onSubmit = async (e) => {
     e.preventDefault();
     if (posting) return;
+    if (!supabase) {
+      setFeedback({ type: 'error', text: 'Komentar belum dikonfigurasi untuk deployment ini.' });
+      return;
+    }
 
     // Bot biasanya mengisi semua kolom, termasuk yang tersembunyi.
     if (trap) {
@@ -307,7 +313,11 @@ export default function Comments() {
       >
         {status === 'loading' && <p className="py-8 text-center text-sm text-slate-500">Memuat komentar...</p>}
         {status === 'error' && (
-          <p className="py-8 text-center text-sm text-red-400">Komentar belum bisa dimuat. Coba muat ulang halaman.</p>
+          <p className="py-8 text-center text-sm text-red-400">
+            {supabase
+              ? 'Komentar belum bisa dimuat. Coba muat ulang halaman.'
+              : 'Komentar belum dikonfigurasi untuk deployment ini.'}
+          </p>
         )}
         {status === 'ready' && items.length === 0 && (
           <p className="py-8 text-center text-sm text-slate-500">Belum ada komentar. Jadilah yang pertama!</p>
