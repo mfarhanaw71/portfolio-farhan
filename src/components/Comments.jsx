@@ -162,10 +162,10 @@ export default function Comments() {
       // 2. INSERT KOMENTAR KE TABEL DATABASE
       const { data: newComment, error: insertError } = await supabase
         .from('comments')
-        .insert([{ 
-          name: name, 
-          message: message, 
-          image_url: imageUrl 
+        .insert([{
+          name,
+          message,
+          avatar_url: imageUrl,
         }])
         .select()
         .single();
@@ -326,8 +326,7 @@ export default function Comments() {
           <ul className="divide-y divide-white/10">
             {items.map((c) => (
               <li key={c.id} className="flex gap-3 py-4 first:pt-0">
-                {/* Menggunakan c.image_url dari database */}
-                <Avatar url={c.image_url} name={c.name} />
+                <Avatar url={c.avatar_url} name={c.name} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="truncate text-sm font-bold text-white">{c.name}</span>
