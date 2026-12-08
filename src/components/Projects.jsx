@@ -87,7 +87,7 @@ export default function Projects() {
               onClick={() => setTab(id)}
               className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors sm:gap-2 sm:px-6 sm:text-sm ${
                 tab === id
-                  ? 'bg-blue-600 text-white shadow-[0_0_24px_-6px_rgba(37,99,235,0.9)]'
+                  ? 'bg-blue-600 text-white shadow-[0_0_24px_-6px_rgba(124,58,237,0.75)]'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -260,8 +260,8 @@ function Certificates() {
                 </span>
               </button>
             ) : (
-              <div className="flex h-40 items-center justify-center bg-linear-to-br from-blue-600/25 via-indigo-600/10 to-violet-600/25">
-                <Award size={46} strokeWidth={1.4} className="text-blue-300" />
+              <div className="flex h-40 items-center justify-center bg-linear-to-br from-blue-600/25 via-indigo-600/10 to-gold-400/15">
+                <Award size={46} strokeWidth={1.4} className="text-gold-300" />
               </div>
             )}
             <div className="p-6">

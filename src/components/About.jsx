@@ -18,7 +18,7 @@ export default function About() {
           </h3>
           <a
             href="#contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(37,99,235,0.8)] transition-colors hover:bg-blue-500"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(124,58,237,0.7)] transition-colors hover:bg-blue-500"
           >
             <Send size={17} /> Hubungi Saya
           </a>

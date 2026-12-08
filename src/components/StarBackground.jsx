@@ -106,7 +106,7 @@ export default function StarBackground() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 55% 45% at 12% 22%, rgba(37,99,235,0.20), transparent 70%), radial-gradient(ellipse 50% 45% at 92% 75%, rgba(37,99,235,0.14), transparent 70%)',
+            'radial-gradient(ellipse 55% 45% at 12% 22%, rgba(124,58,237,0.20), transparent 70%), radial-gradient(ellipse 50% 45% at 92% 75%, rgba(109,40,217,0.14), transparent 70%)',
         }}
       />
       <canvas ref={canvasRef} className="absolute inset-0" />

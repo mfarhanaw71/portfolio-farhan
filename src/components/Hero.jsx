@@ -48,7 +48,7 @@ export default function Hero() {
         {/* Kiri: teks */}
         <div className="text-left">
           <h1 className="mb-5 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            <span className="bg-linear-to-r from-blue-500 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-blue-500 via-blue-400 to-gold-300 bg-clip-text text-transparent">
               Welcome to
             </span>
             <br />
@@ -61,13 +61,13 @@ export default function Hero() {
           </h2>
 
           <p className="mb-9 max-w-xl text-base leading-relaxed text-slate-400 md:text-lg">
-            Menjelajah dunia web ibarat menembus ruang tanpa batas. Saya menikmati proses merangkai ide abstrak menjadi interaksi digital yang hidup melalui baris kode. Bagi saya, setiap error dan rintangan bukanlah penghalang, melainkan pemicu untuk melampaui batas kemampuan. Berbekal tekad pantang menyerah, saya akan terus bereksplorasi dan menciptakan karya nyata, apa pun yang terjadi.
+            Dunia web ibarat ruang tanpa batas untuk bereksplorasi. Saya menikmati proses merangkai ide menjadi interaksi digital yang hidup melalui kode. Bagi saya, setiap error bukanlah penghalang, melainkan pemicu untuk melampaui batas. Berbekal tekad pantang menyerah, saya akan terus menciptakan karya nyata, apa pun yang terjadi.
           </p>
 
           <div className="mb-10 flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(37,99,235,0.8)] transition-colors hover:bg-blue-500"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(124,58,237,0.7)] transition-colors hover:bg-blue-500"
             >
               Lihat Projek <ArrowRight size={18} />
             </a>
@@ -80,7 +80,7 @@ export default function Hero() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="mr-1 text-xs font-bold tracking-widest text-blue-400">FIND ME</span>
+            <span className="mr-1 text-xs font-bold tracking-widest text-gold-300">FIND ME</span>
             {socials.map(({ label, href, Icon }) => (
               <a
                 key={label}
