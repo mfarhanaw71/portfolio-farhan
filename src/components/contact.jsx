@@ -40,11 +40,11 @@ export default function Contact() {
 
   return (
     <SectionWrapper id="contact">
-      <h2 className="mb-14 text-center text-5xl font-extrabold tracking-tight text-white md:text-7xl">Contact</h2>
+      <h2 className="mb-10 text-center text-4xl font-extrabold tracking-tight text-white md:mb-12 md:text-6xl">Contact</h2>
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
         {/* Form */}
-        <div className={`${card} p-6 md:p-8`}>
+        <div className={`${card} p-5 sm:p-6 md:p-8`}>
           <h3 className="mb-2 text-3xl font-extrabold text-blue-500">Hubungi</h3>
           <p className="mb-8 text-slate-400">
             Punya pertanyaan, tawaran kerja sama, atau sekadar mau menyapa? Kirim pesan lewat form ini.

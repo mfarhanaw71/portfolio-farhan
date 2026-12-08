@@ -24,7 +24,7 @@ export default function LoadingScreen({ onFinish }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
     >
-      <h1 className="text-7xl font-bold text-white">
+      <h1 className="text-5xl font-bold text-white sm:text-7xl">
         {progress > 100 ? 100 : progress}<span className="text-blue-500">%</span>
       </h1>
       <p className="text-gray-400 mt-4 text-sm tracking-widest">Memuat aset...</p>

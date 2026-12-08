@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Github, Instagram, Linkedin, Send } from 'lucide-react';
+import { ArrowRight, Send } from 'lucide-react';
+import { SiGithub, SiInstagram } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa6';
 import IdCard from './IdCard';
 
 // Ganti dengan link akunmu sendiri.
 const socials = [
-  { label: 'GitHub', href: 'https://github.com/mfarhanaw71', Icon: Github },
-  { label: 'Instagram', href: 'https://www.instagram.com/farharnn_?avpt=a3Jidjd5N2Jsb3l3', Icon: Instagram },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-farhan-arta-wibowo-71b8b820a/', Icon: Linkedin },
+  { label: 'GitHub', href: 'https://github.com/mfarhanaw71', Icon: SiGithub },
+  { label: 'Instagram', href: 'https://www.instagram.com/farharnn_?avpt=a3Jidjd5N2Jsb3l3', Icon: SiInstagram },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-farhan-arta-wibowo-71b8b820a/', Icon: FaLinkedin },
 ];
 
 // Harus di luar komponen supaya referensinya stabil.
@@ -43,11 +45,11 @@ export default function Hero() {
   const role = useTypewriter(ROLES);
 
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16">
-      <div className="mx-auto grid w-full max-w-[1350px] items-center gap-10 px-6 md:px-10 lg:grid-cols-2 lg:gap-8">
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-12 sm:pt-28 md:pb-16">
+      <div className="mx-auto grid w-full max-w-[1350px] items-center gap-6 px-5 sm:px-6 md:px-10 lg:grid-cols-2 lg:gap-8">
         {/* Kiri: teks */}
         <div className="text-left">
-          <h1 className="mb-5 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mb-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="bg-linear-to-r from-blue-500 via-blue-400 to-gold-300 bg-clip-text text-transparent">
               Welcome to
             </span>
@@ -60,11 +62,11 @@ export default function Hero() {
             <span className="ml-0.5 inline-block w-px animate-pulse bg-blue-400 align-middle">&nbsp;</span>
           </h2>
 
-          <p className="mb-9 max-w-xl text-base leading-relaxed text-slate-400 md:text-lg">
+          <p className="mb-7 max-w-xl text-[15px] leading-relaxed text-slate-400 md:mb-9 md:text-lg">
             Dunia web ibarat ruang tanpa batas untuk bereksplorasi. Saya menikmati proses merangkai ide menjadi interaksi digital yang hidup melalui kode. Bagi saya, setiap error bukanlah penghalang, melainkan pemicu untuk melampaui batas. Berbekal tekad pantang menyerah, saya akan terus menciptakan karya nyata, apa pun yang terjadi.
           </p>
 
-          <div className="mb-10 flex flex-wrap gap-4">
+          <div className="mb-8 flex flex-wrap gap-3 sm:gap-4 md:mb-10">
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(124,58,237,0.7)] transition-colors hover:bg-blue-500"
@@ -79,7 +81,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-5">
             <span className="mr-1 text-xs font-bold tracking-widest text-gold-300">FIND ME</span>
             {socials.map(({ label, href, Icon }) => (
               <a
@@ -88,16 +90,17 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-400/50 hover:text-white"
+                title={label}
+                className="text-slate-400 transition-all duration-200 hover:-translate-y-1 hover:text-blue-400"
               >
-                <Icon size={18} />
+                <Icon size={22} />
               </a>
             ))}
           </div>
         </div>
 
         {/* Kanan: ID card tergantung dari atas layar */}
-        <div className="relative flex justify-center lg:-mt-28 lg:justify-end lg:self-start lg:pr-8">
+        <div className="relative -mt-4 flex justify-center sm:-mt-2 lg:-mt-28 lg:justify-end lg:self-start lg:pr-8">
           <IdCard />
         </div>
       </div>

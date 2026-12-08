@@ -1,4 +1,6 @@
-import { ArrowUp, Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { ArrowUp, Mail, Terminal } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa6';
 import { profile } from '../data/profile';
 
 const navLinks = [
@@ -10,16 +12,16 @@ const navLinks = [
 ];
 
 const socials = [
-  { label: 'GitHub', href: profile.github, Icon: Github, external: true },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-farhan-arta-wibowo-71b8b820a/', Icon: Linkedin, external: true },
+  { label: 'GitHub', href: profile.github, Icon: SiGithub, external: true },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-farhan-arta-wibowo-71b8b820a/', Icon: FaLinkedin, external: true },
   { label: 'Email', href: `mailto:${profile.email}`, Icon: Mail, external: false },
 ];
 
 export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-white/10 bg-[#050510]/80 backdrop-blur-sm">
-      <div className="mx-auto w-full max-w-[1350px] px-6 py-16 md:px-10">
-        <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="mx-auto w-full max-w-[1350px] px-5 py-12 sm:px-6 md:px-10 md:py-16">
+        <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr] md:gap-12">
           <div>
             <a href="#home" className="mb-4 inline-flex items-center gap-2.5 text-2xl font-extrabold text-white">
               <Terminal size={24} /> {profile.firstLine}
@@ -51,7 +53,7 @@ export default function Footer() {
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                     aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-400/50 hover:text-white"
+                    className="inline-flex h-9 w-9 items-center justify-center text-slate-400 transition-all duration-200 hover:-translate-y-1 hover:text-blue-400"
                   >
                     <Icon size={18} />
                   </a>

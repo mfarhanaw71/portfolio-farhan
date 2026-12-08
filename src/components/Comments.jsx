@@ -194,7 +194,7 @@ export default function Comments() {
   };
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#0b1020]/70 p-6 backdrop-blur-sm md:p-8">
+    <div className="rounded-3xl border border-white/10 bg-[#0b1020]/70 p-5 backdrop-blur-sm sm:p-6 md:p-8">
       <div className="mb-6 flex items-center gap-3 border-b border-white/10 pb-5">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300">
           <MessageSquare size={18} />

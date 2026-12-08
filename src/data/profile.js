@@ -92,7 +92,7 @@ export const projects = [
   {
     title: 'Website BEM Fasilkom UNSRI',
     summary: 'Website resmi BEM Fasilkom UNSRI 2026.',
-    tags: ['React JS', 'Laravel'],
+    tags: ['React JS', 'Vite', 'JavaScript'],
     icon: 'globe',
     image: '/projects/bem.png',
     points: [
@@ -103,7 +103,7 @@ export const projects = [
   {
     title: 'SAPA (Saran dan Aspirasi)',
     summary: 'Layanan Saran dan Aspirasi untuk mahasiswa Fasilkom UNSRI.',
-    tags: ['React JS', 'Laravel'],
+    tags: ['React JS', 'Vite', 'JavaScript'],
     icon: 'message',
     image: '/projects/sapa.png',
     points: [
@@ -114,7 +114,7 @@ export const projects = [
   {
     title: 'IlkomNews',
     summary: 'Portal berita Fasilkom UNSRI.',
-    tags: ['React JS', 'Laravel'],
+    tags: ['React JS', 'Vite', 'JavaScript'],
     icon: 'newspaper',
     image: '/projects/ilkomnews.png',
     points: [
@@ -125,7 +125,7 @@ export const projects = [
   {
     title: 'Website PKKMB UNSRI',
     summary: 'Informasi kegiatan, jadwal, dan pengumuman untuk mahasiswa baru.',
-    tags: ['Website', 'Responsive UI'],
+    tags: ['Laravel', 'Vite', 'JavaScript'],
     icon: 'users',
     image: '/projects/pk2.png',
     points: [
@@ -136,7 +136,7 @@ export const projects = [
   {
     title: 'Website Technology Euphoria',
     summary: 'Informasi acara, rangkaian kegiatan, dan pendaftaran peserta.',
-    tags: ['Website', 'Responsive UI'],
+    tags: ['Laravel', 'JavaScript', 'Vite'],
     icon: 'calendar',
     image: '/projects/tekpo.png',
     points: [
@@ -147,7 +147,7 @@ export const projects = [
   {
     title: 'Sistem Manajemen Rumah Sakit',
     summary: 'Sistem pengelolaan data pasien, dokter, jadwal pemeriksaan, dan administrasi.',
-    tags: ['Laravel', 'MySQL'],
+    tags: ['Laravel', 'Vite', 'JavaScript'],
     icon: 'hospital',
     image: '/projects/rs.png',
     points: [
@@ -158,7 +158,7 @@ export const projects = [
   {
     title: 'Community Sims',
     summary: 'Website komunitas dengan struktur MVC dan pengelolaan data pengguna.',
-    tags: ['Laravel', 'Tailwind CSS', 'MVC'],
+    tags: ['Laravel', 'Tailwind CSS', 'MVC', 'JavaScript'],
     icon: 'community',
     image: '/projects/sims.png',
     points: [

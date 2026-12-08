@@ -104,10 +104,10 @@ export default function Navbar() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-2 sm:top-4 sm:px-4">
       <nav
         aria-label="Navigasi utama"
-        className="pointer-events-auto flex items-center rounded-full border border-white/15 bg-white/5 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+        className="pointer-events-auto flex max-w-full items-center overflow-hidden rounded-full border border-white/15 bg-white/5 p-1 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-1.5"
       >
         {links.map(({ label, id }) => {
           const isActive = active === id;
@@ -116,7 +116,7 @@ export default function Navbar() {
               key={id}
               href={`#${id}`}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors sm:px-5 ${
+              className={`relative shrink-0 rounded-full px-2 py-2 text-[11px] font-semibold transition-colors sm:px-5 sm:text-sm ${
                 isActive ? 'text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -132,7 +132,7 @@ export default function Navbar() {
           );
         })}
 
-        <span className="mx-1.5 h-6 w-px bg-white/15" aria-hidden="true" />
+        <span className="mx-1 h-6 w-px bg-white/15 sm:mx-1.5" aria-hidden="true" />
 
         <button
           type="button"
@@ -142,7 +142,7 @@ export default function Navbar() {
           aria-pressed={!muted}
           aria-label={supportsAudio ? (muted ? 'Nyalakan suara klik' : 'Matikan suara klik') : 'Browser tidak mendukung efek suara'}
           title={supportsAudio ? (muted ? 'Nyalakan suara klik' : 'Matikan suara klik') : 'Browser tidak mendukung efek suara'}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-slate-200 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-slate-200 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-9"
         >
           {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>

@@ -4,17 +4,17 @@ import SectionWrapper from './SectionWrapper';
 export default function About() {
   return (
     <SectionWrapper id="about">
-      <h2 className="mb-14 text-center text-5xl font-extrabold tracking-tight text-white md:text-7xl">About Me</h2>
+      <h2 className="mb-10 text-center text-4xl font-extrabold tracking-tight text-white md:mb-12 md:text-6xl">About Me</h2>
 
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
+      <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
         {/* Kiri: nama */}
         <div className="order-1 text-center lg:text-left">
-          <h3 className="text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl xl:text-7xl">
+          <h3 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
             <span className="text-blue-500">Hi, I&apos;m</span>
             <br />
             <span className="text-white">Muhammad</span>
             <br />
-            <span className="bg-linear-to-r from-white to-slate-500 bg-clip-text text-transparent">Farhan Arta WIbowo</span>
+            <span className="bg-linear-to-r from-white to-slate-500 bg-clip-text text-transparent">Farhan Arta Wibowo</span>
           </h3>
           <a
             href="#contact"
@@ -25,7 +25,7 @@ export default function About() {
         </div>
 
         {/* Tengah: foto */}
-        <div className="relative order-2 mx-auto w-64 sm:w-72 lg:w-80">
+        <div className="relative order-2 mx-auto w-56 sm:w-72 lg:w-80">
           <div className="absolute -inset-10 rounded-full border border-white/5" aria-hidden="true" />
           <div className="absolute -inset-20 rounded-full border border-white/[0.03]" aria-hidden="true" />
           <img
@@ -38,14 +38,8 @@ export default function About() {
 
         {/* Kanan: deskripsi */}
         <div className="order-3 text-center text-base leading-relaxed text-slate-300 md:text-lg lg:text-left">
-          <p className="mb-5">
-            Sebagai Mahasiswa <strong className="text-white">Manajemen Informatika,</strong> yang berfokus mendalami web development. Saya menikmati proses merangkai ide menjadi karya nyata yang fungsional sekaligus estetis.
-
-Berbekal pola pikir analitis dan adaptasi cepat, saya terbiasa menerjemahkan ide ke dalam kode secara presisi. 
-          </p>
           <p className="mb-8">
-            Dengan React, Three.js, dan teknologi web modern, saya mengubah ide menjadi pengalaman digital yang
-            intuitif, responsif, dan berdampak.
+            Saya mahasiswa <strong className="text-white">Manajemen Informatika</strong> Universitas Sriwijaya yang berfokus pada web development dan teknologi modern. Berbekal pola pikir analitis serta kemampuan beradaptasi yang cepat, saya terbiasa membangun pengalaman digital yang fungsional, intuitif, responsif, dan berdampak melalui React, Laravel, dan teknologi pendukung lainnya.
           </p>
           <a
             href="#projects"

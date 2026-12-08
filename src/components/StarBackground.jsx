@@ -25,7 +25,7 @@ export default function StarBackground() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.floor((w * h) / 9000);
+      const count = Math.floor((w * h) / (w < 640 ? 14000 : 9000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -106,7 +106,7 @@ export default function StarBackground() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 55% 45% at 12% 22%, rgba(124,58,237,0.20), transparent 70%), radial-gradient(ellipse 50% 45% at 92% 75%, rgba(109,40,217,0.14), transparent 70%)',
+            'radial-gradient(ellipse 48% 40% at 14% 20%, rgba(124,58,237,0.14), transparent 72%), radial-gradient(ellipse 44% 38% at 88% 72%, rgba(109,40,217,0.10), transparent 72%)',
         }}
       />
       <canvas ref={canvasRef} className="absolute inset-0" />

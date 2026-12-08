@@ -7,7 +7,7 @@ const card = 'rounded-2xl border border-white/10 bg-[#0b1020]/60 backdrop-blur-s
 export default function Education() {
   return (
     <SectionWrapper id="experience">
-      <h2 className="mb-14 text-center text-5xl font-extrabold tracking-tight text-white md:text-7xl">Experience</h2>
+      <h2 className="mb-10 text-center text-4xl font-extrabold tracking-tight text-white md:mb-12 md:text-6xl">Experience</h2>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-14">
         {/* Pendidikan */}
@@ -28,13 +28,13 @@ export default function Education() {
         </div>
 
         {/* Pengalaman */}
-        <ol className="relative space-y-6 border-l border-white/10 pl-8">
+        <ol className="relative space-y-5 border-l border-white/10 pl-5 sm:space-y-6 sm:pl-8">
           {experience.map((item) => {
             const Icon = item.kind === 'org' ? Flag : Briefcase;
             return (
               <li key={`${item.org}-${item.role}`} className="relative">
                 <span
-                  className="absolute -left-[39px] top-7 h-3 w-3 rounded-full bg-blue-500 ring-4 ring-[#050510]"
+                  className="absolute -left-[27px] top-7 h-3 w-3 rounded-full bg-blue-500 ring-4 ring-[#050510] sm:-left-[39px]"
                   aria-hidden="true"
                 />
                 <article className={`${card} p-6 transition-colors hover:border-blue-400/30`}>

@@ -14,13 +14,13 @@ const STRAP_W = 34; // lebar tali lanyard
 function getDims() {
   const vw = window.innerWidth;
   const compact = vw < 640;
-  const scale = compact ? 0.84 : 1;
+  const scale = compact ? 0.62 : 0.78;
   return {
     W: Math.max(280, Math.min(440, vw - 48)),
     scale,
     cardW: DESIGN_W * scale,
     cardH: DESIGN_H * scale,
-    rope: compact ? 150 : 220, // jarak titik gantung klip dari atas area
+    rope: compact ? 120 : 220, // jarak titik gantung klip dari atas area
     anchorY: compact ? 6 : -30, // di desktop tali mulai dari luar layar
   };
 }

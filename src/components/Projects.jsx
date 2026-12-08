@@ -27,6 +27,7 @@ import {
   SiPhp,
   SiReact,
   SiTailwindcss,
+  SiVite,
 } from 'react-icons/si';
 import SectionWrapper from './SectionWrapper';
 import { certificates, projects, skills } from '../data/profile';
@@ -58,9 +59,40 @@ const TECH_ICONS = {
   mysql: { Icon: SiMysql, color: '#4479A1' },
   php: { Icon: SiPhp, color: '#777BB4' },
   laravel: { Icon: SiLaravel, color: '#FF2D20' },
+  vite: { Icon: SiVite, color: '#646CFF' },
   github: { Icon: SiGithub, color: '#FFFFFF' },
   figma: { Icon: SiFigma, color: '#F24E1E' },
 };
+
+const TAG_TECH_KEYS = {
+  'react js': 'react',
+  'laravel': 'laravel',
+  'mysql': 'mysql',
+  'tailwind css': 'tailwind',
+  'html': 'html',
+  'css': 'css',
+  'javascript': 'javascript',
+  'vite': 'vite',
+};
+
+function ProjectTechIcons({ tags, size = 20 }) {
+  const uniqueKeys = [...new Set(tags.map((tag) => TAG_TECH_KEYS[tag.toLowerCase()]).filter(Boolean))];
+
+  return (
+    <ul className="flex items-center gap-3" aria-label="Tech stack">
+      {uniqueKeys.map((key) => {
+        const tech = TECH_ICONS[key];
+        if (!tech) return null;
+        const { Icon, color } = tech;
+        return (
+          <li key={key} title={tags.find((tag) => TAG_TECH_KEYS[tag.toLowerCase()] === key)}>
+            <Icon size={size} style={{ color }} aria-label={tags.find((tag) => TAG_TECH_KEYS[tag.toLowerCase()] === key)} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 const card = 'rounded-2xl border border-white/10 bg-[#0b1020]/70 backdrop-blur-sm';
 
@@ -70,7 +102,7 @@ export default function Projects() {
 
   return (
     <SectionWrapper id="projects">
-      <h2 className="mb-8 text-center text-5xl font-extrabold tracking-tight text-white md:text-7xl">Portfolio</h2>
+      <h2 className="mb-8 text-center text-4xl font-extrabold tracking-tight text-white md:mb-10 md:text-6xl">Portfolio</h2>
 
       <div className="mb-12 flex justify-center">
         <div
@@ -116,13 +148,14 @@ export default function Projects() {
 }
 
 // Gambar project. Kalau file belum ada / gagal dimuat, tampil ikon cadangan.
-function ProjectMedia({ project, className = '' }) {
+function ProjectMedia(props) {
+  const { project, className, contain = false } = props;
   const [failed, setFailed] = useState(false);
   const Icon = PROJECT_ICONS[project.icon] ?? Globe;
 
   return (
     <div
-      className={`relative aspect-video overflow-hidden bg-linear-to-br from-blue-600/25 via-indigo-600/10 to-violet-600/25 ${className}`}
+      className={`relative overflow-hidden bg-linear-to-br from-blue-600/25 via-indigo-600/10 to-violet-600/25 ${className}`}
     >
       {project.image && !failed ? (
         <img
@@ -130,7 +163,7 @@ function ProjectMedia({ project, className = '' }) {
           alt={`Tampilan ${project.title}`}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className={`h-full w-full ${contain ? 'object-contain' : 'object-cover'} object-center transition-transform duration-500 group-hover:scale-105`}
         />
       ) : (
         <div className="flex h-full items-center justify-center">
@@ -148,24 +181,22 @@ function ProjectMedia({ project, className = '' }) {
 function ProjectCard({ project, onOpen }) {
   return (
     <article className={`${card} group flex flex-col overflow-hidden transition-colors hover:border-blue-400/40`}>
-      <ProjectMedia project={project} />
-      <div className="flex flex-1 flex-col p-6">
+      <ProjectMedia project={project} className="aspect-video" />
+      <div className="flex flex-1 flex-col p-5 md:p-6">
         <h3 className="mb-2 text-xl font-bold leading-snug text-white">{project.title}</h3>
-        <p className="mb-4 text-sm leading-relaxed text-slate-400">{project.summary}</p>
-        <ul className="mb-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li key={tag} className="rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
-              {tag}
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          onClick={onOpen}
-          className="mt-auto flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-blue-400/50 hover:bg-blue-600"
-        >
-          Details <ArrowRight size={16} />
-        </button>
+        <p className="mb-5 text-sm leading-relaxed text-slate-400">{project.summary}</p>
+        <div className="mt-auto flex items-center justify-between border-t border-white/[0.07] pt-4">
+          <ProjectTechIcons tags={project.tags} />
+          <button
+            type="button"
+            onClick={onOpen}
+            title={`Lihat detail ${project.title}`}
+            aria-label={`Lihat detail ${project.title}`}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-blue-400/50 hover:bg-blue-600 hover:text-white"
+          >
+            <ArrowRight size={18} />
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -199,40 +230,44 @@ function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1020] p-6 shadow-2xl"
+        className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/10 bg-[#0b1020] shadow-2xl"
         initial={{ opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 24, scale: 0.97 }}
         transition={{ duration: 0.2 }}
         onClick={(e) => e.stopPropagation()}
       >
-        <ProjectMedia project={project} className="mb-5 rounded-xl border border-white/10" />
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <h3 id="project-modal-title" className="text-xl font-bold leading-snug text-white">
-            {project.title}
-          </h3>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup"
-            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            <X size={20} />
-          </button>
+        <div className="grid min-w-0 md:h-[520px] md:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+          <ProjectMedia
+            project={project}
+            contain
+            className="h-[260px] min-w-0 rounded-t-3xl p-3 sm:h-[320px] md:h-full md:rounded-l-3xl md:rounded-tr-none md:p-5"
+          />
+          <div className="relative flex min-w-0 flex-col p-5 sm:p-6 md:p-8">
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup detail proyek"
+              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition-colors hover:border-blue-400/50 hover:text-white"
+            >
+              <X size={18} />
+            </button>
+            <h3 id="project-modal-title" className="mb-4 pr-12 text-xl font-bold leading-snug text-white sm:text-2xl md:mb-5 md:text-3xl">
+              {project.title}
+            </h3>
+            <p className="mb-5 text-sm leading-relaxed text-slate-400">{project.summary}</p>
+            <ul className="mb-8 list-disc space-y-3 pl-5 text-sm leading-relaxed text-slate-300 marker:text-blue-500">
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <div className="mt-auto border-t border-white/[0.07] pt-5">
+              <p className="mb-3 text-xs font-bold tracking-widest text-blue-400">TECH STACK</p>
+              <ProjectTechIcons tags={project.tags} size={24} />
+            </div>
+          </div>
         </div>
-        <ul className="mb-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-300 marker:text-blue-500">
-          {project.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-        <ul className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li key={tag} className="rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
-              {tag}
-            </li>
-          ))}
-        </ul>
       </motion.div>
     </motion.div>,
     document.body,
@@ -252,24 +287,36 @@ function Certificates() {
                 type="button"
                 onClick={() => setSelectedCert(cert)}
                 aria-label={`Lihat sertifikat: ${cert.title}`}
-                className="group relative block w-full cursor-zoom-in"
+                className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden bg-[#080b14]"
               >
-                <img src={cert.image} alt={cert.title} className="h-48 w-full object-cover" />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-sm font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+                <span className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-10 text-sm font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   Lihat sertifikat
                 </span>
               </button>
             ) : (
-              <div className="flex h-40 items-center justify-center bg-linear-to-br from-blue-600/25 via-indigo-600/10 to-gold-400/15">
+              <div className="flex aspect-video items-center justify-center bg-linear-to-br from-blue-600/25 via-indigo-600/10 to-gold-400/15">
                 <Award size={46} strokeWidth={1.4} className="text-gold-300" />
               </div>
             )}
-            <div className="p-6">
-              <h3 className="mb-3 text-lg font-bold leading-snug text-white">{cert.title}</h3>
-              <p className="text-sm text-slate-300">
+            <div className="p-5 sm:p-6">
+              <h3 className="mb-3 text-lg font-bold leading-snug text-white sm:text-xl">{cert.title}</h3>
+              <p className="text-sm leading-relaxed text-slate-300">
                 {cert.role}, {cert.issuer}
               </p>
-              <p className="mt-1 text-sm text-slate-500">{cert.date}</p>
+              <p className="mt-2 text-sm text-slate-500">{cert.date}</p>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(cert)}
+                className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-blue-600 hover:text-white"
+                aria-label={`Lihat sertifikat: ${cert.title}`}
+              >
+                <ArrowRight size={16} />
+              </button>
             </div>
           </article>
         ))}
@@ -309,7 +356,7 @@ function CertificateModal({ cert, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={`Sertifikat: ${cert.title}`}
-        className="relative flex max-h-[95vh] max-w-[95vw] items-center justify-center"
+        className="relative flex max-h-[92vh] max-w-[94vw] items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#080b14] shadow-2xl"
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.97 }}
@@ -321,14 +368,14 @@ function CertificateModal({ cert, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Tutup sertifikat"
-          className="absolute -right-3 -top-3 z-10 rounded-full border border-white/20 bg-[#0b1020] p-2 text-white transition-colors hover:bg-white/10"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#080b14]/90 text-white shadow-lg transition-colors hover:border-blue-400/50 hover:bg-blue-600"
         >
           <X size={20} />
         </button>
         <img
           src={cert.image}
           alt={cert.title}
-          className="max-h-[90vh] max-w-[95vw] rounded-lg object-contain shadow-2xl"
+          className="block max-h-[92vh] max-w-[94vw] object-contain"
         />
       </motion.div>
     </motion.div>,
