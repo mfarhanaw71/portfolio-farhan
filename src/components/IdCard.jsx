@@ -293,7 +293,7 @@ function Back() {
       <div className="mb-3 flex items-center justify-between">
         <span className="-rotate-3 text-xl font-black italic leading-none">SCAN HERE</span>
         <span className="text-right text-[10px] font-extrabold leading-tight">
-          UNIVERTITAS SRIWIJAYA
+          UNIVERSITAS SRIWIJAYA
           <br />
           PALEMBANG
         </span>

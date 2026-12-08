@@ -69,7 +69,7 @@ export const experience = [
     points: [
       'Menyiapkan dan mengoperasikan perangkat serta media teknis yang dibutuhkan selama kegiatan.',
       'Menyiapkan presentasi, video, musik, dan media pendukung lainnya sesuai kebutuhan acara.',
-      'Memastikan perangkat teknis berfungsi dengan baik serta berkoordinasi dengan divisi acara dan perlengkapan.',
+      
       'Mengantisipasi dan membantu menangani kendala teknis selama kegiatan.',
     ],
   },

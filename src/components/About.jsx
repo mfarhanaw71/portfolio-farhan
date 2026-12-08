@@ -39,9 +39,9 @@ export default function About() {
         {/* Kanan: deskripsi */}
         <div className="order-3 text-center text-base leading-relaxed text-slate-300 md:text-lg lg:text-left">
           <p className="mb-5">
-            Sebagai Mahasiswa <strong className="text-white">Manajemen Informatika,</strong> yang berfokus mendalami web development. Saya menikmati proses merangkai ide random menjadi karya nyata, dan secara aktif terus mengembangkan diri di bidang teknologi untuk menciptakan website yang fungsional sekaligus estetis.
+            Sebagai Mahasiswa <strong className="text-white">Manajemen Informatika,</strong> yang berfokus mendalami web development. Saya menikmati proses merangkai ide menjadi karya nyata yang fungsional sekaligus estetis.
 
-Berbekal pola pikir analitis, kemampuan pemecahan masalah, dan adaptasi cepat, saya terbiasa menerjemahkan setiap ide ke dalam kode secara presisi. Menggunakan React, Three.js, dan teknologi web modern, saya siap merancang pengalaman digital yang mulus, responsif, dan memberikan dampak nyata.
+Berbekal pola pikir analitis dan adaptasi cepat, saya terbiasa menerjemahkan ide ke dalam kode secara presisi. 
           </p>
           <p className="mb-8">
             Dengan React, Three.js, dan teknologi web modern, saya mengubah ide menjadi pengalaman digital yang
